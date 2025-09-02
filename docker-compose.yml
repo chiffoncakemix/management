@@ -4,6 +4,24 @@ services:
   php-apache:
     build: .
     ports:
-      - "8081:80"   # http://localhost:8080 でアクセス
+      - "8081:80"   # http://localhost:8081 でアクセス
     volumes:
       - ./src:/var/www/html
+    depends_on:
+      - db   # DBサービスが起動してからPHPを起動
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: myapp
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: mypass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
